@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özdağ Yapı - Lüks Yaşam Mekanları</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #f5f5f5;
+            --accent: #d4af37;
+            --text: #333333;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Hero Image Overlay */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&h=900&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            text-align: center;
+            color: white;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Spacing */
+        .section {
+            padding: 120px 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 20px;
+            }
+        }
+        
+        /* Gold accent */
+        .gold-text {
+            color: #d4af37;
+        }
+        
+        .gold-underline {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .gold-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #d4af37;
+        }
+        
+        /* Cards */
+        .service-card {
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-10px);
+            border-color: #d4af37;
+        }
+        
+        /* Project Image */
+        .project-image {
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+        }
+        
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .project-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 40px 30px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .project-image:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Button Style */
+        .btn-gold {
+            background: #d4af37;
+            color: #1a1a1a;
+            padding: 14px 40px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+        }
+        
+        .btn-gold:hover {
+            background: #b8941f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: #1a1a1a;
+            padding: 14px 40px;
+            border: 2px solid #1a1a1a;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+        }
+        
+        .btn-outline:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        /* Text Animations */
+        .text-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #555555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Luxury spacing */
+        .spacing-xl {
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* Image hover effect */
+        .img-wrapper {
+            overflow: hidden;
+        }
+        
+        .img-wrapper img {
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .img-wrapper:hover img {
+            transform: scale(1.08);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #f5f5f5;
+        }
+        
+        /* Stats */
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            border-left: 3px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            transform: translateX(10px);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold tracking-widest">
+                ÖZDAĞ <span class="gold-text">YAPI</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-12">
+                <a href="#home" class="text-sm tracking-widest hover:gold-text transition font-medium uppercase">Anasayfa</a>
+                <a href="#services" class="text-sm tracking-widest hover:gold-text transition font-medium uppercase">Hizmetler</a>
+                <a href="#projects" class="text-sm tracking-widest hover:gold-text transition font-medium uppercase">Projeler</a>
+                <a href="#about" class="text-sm tracking-widest hover:gold-text transition font-medium uppercase">Hakkımızda</a>
+                <a href="#contact" class="btn-gold">İletişim</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content max-w-3xl mx-auto text-center px-6">
+            <div class="spacing-xl text-gray-300 mb-8">Türkiye'nin En Güvenilir İnşaat Firması</div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold text-white mb-6 leading-tight">
+                Güvenle İnşa Ediyoruz
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-200 mb-12 font-light max-w-2xl mx-auto">
+                İstanbul'un kentsel dönüşümünde öncü konumdayız. Lüks, güvenli ve depreme dayanıklı yaşam mekanları yaratıyoruz.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <button class="btn-gold">Hemen Başlayın</button>
+                <button class="btn-outline">Projelerimizi Keşfedin</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left Content -->
+                <div>
+                    <div class="spacing-xl gold-text mb-6">HAKKIMIZDA</div>
+                    <h2 class="text-5xl md:text-6xl font-bold mb-8 leading-tight">
+                        30 Yıl Deneyim,<br/>
+                        <span class="gold-text">Binlerce Proje</span>
+                    </h2>
+                    
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed font-light">
+                        Özdağ Yapı olarak, İstanbul'un en güvenilir inşaat firmalarından biri olma konumundayız. Depreme dayanıklı, modern ve yaşanabilir mekanlar yaratmak bizim misyonumuz.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-check text-2xl gold-text mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Zamanında Teslim</h4>
+                                <p class="text-gray-600">Sözleşmedeki tarihler bizim için kutsal. Zamana bağlı olmayan projeler yoktur.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-check text-2xl gold-text mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Depreme Dayanıklı</h4>
+                                <p class="text-gray-600">Tüm projelerimiz güncel deprem yönetmelikleri ile uyumlu ve sertifikalıdır.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-check text-2xl gold-text mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Şeffaf Süreç</h4>
+                                <p class="text-gray-600">Her adımda müşterilerimizi bilgilendiririz. Gizli masraf yoktur.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <button class="btn-gold">Daha Fazla Bilgi</button>
+                    </div>
+                </div>
+                
+                <!-- Right Image -->
+                <div class="img-wrapper rounded-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581578731548-c64695c952952?w=600&h=700&fit=crop" alt="Özdağ Yapı Proje">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="section bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <div class="spacing-xl gold-text mb-6">HİZMETLERİMİZ</div>
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                    Kapsamlı İnşaat <span class="gold-text">Çözümleri</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto font-light">
+                    İnşaat sektörünün her alanında profesyonel ve güvenilir hizmetler sunarız
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-lg p-12">
+                    <div class="text-5xl mb-6 gold-text">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Kentsel Dönüşüm</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                        Eski yapılarınızı modern ve depreme dayanıklı yaşam alanlarına dönüştürüyoruz. Her projeye önem ve dikkat veririz.
+                    </p>
+                    <div class="flex items-center gold-text font-semibold cursor-pointer hover:translate-x-2 transition">
+                        <span>Detaylı Bilgi</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-lg p-12">
+                    <div class="text-5xl mb-6 gold-text">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Kat Karşılığı İnşaat</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                        Şeffaf süreç yönetimiyle arsanızı en yüksek değerle projelendiriyoruz. Adil ortaklık garantisi ile çalışıyoruz.
+                    </p>
+                    <div class="flex items-center gold-text font-semibold cursor-pointer hover:translate-x-2 transition">
+                        <span>Detaylı Bilgi</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-lg p-12">
+                    <div class="text-5xl mb-6 gold-text">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Teknik Uygulamalar</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed font-light">
+                        Radye temel, kuyu temel ve ileri mühendislik çözümleriyle sağlam temeller oluşturuyoruz. Standartlara uygun.
+                    </p>
+                    <div class="flex items-center gold-text font-semibold cursor-pointer hover:translate-x-2 transition">
+                        <span>Detaylı Bilgi</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="bg-gray-900 text-white py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="stat-item">
+                    <h3 class="text-5xl font-bold gold-text mb-2">30+</h3>
+                    <p class="text-gray-300">Yıl Deneyim</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="text-5xl font-bold gold-text mb-2">500+</h3>
+                    <p class="text-gray-300">Tamamlanmış Proje</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="text-5xl font-bold gold-text mb-2">1000+</h3>
+                    <p class="text-gray-300">Mutlu Müşteri</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="text-5xl font-bold gold-text mb-2">100%</h3>
+                    <p class="text-gray-300">Memnuniyet Oranı</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="section bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <div class="spacing-xl gold-text mb-6">PROJELERİMİZ</div>
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                    İçinde <span class="gold-text">Yaşanan</span> Başarılar
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto font-light">
+                    İstanbul'un işaretine konmuş başarılı projelerimiz
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-12">
+                <!-- Project 1 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Fatih Konut Projesi</h3>
+                            <p class="text-gray-300 mt-2">150 Daire • 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1487884335312-f7ce8e0ce3aa?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Beşiktaş Ticari Merkez</h3>
+                            <p class="text-gray-300 mt-2">45 Daire + Ofis • 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1478860409698-8707c313ee8b?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Kadıköy Yaşam Kompleksi</h3>
+                            <p class="text-gray-300 mt-2">200 Daire • 2022</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Şişli Kentsel Dönüşüm</h3>
+                            <p class="text-gray-300 mt-2">180 Daire • 2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Project 5 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1488751045120-3074e616c87b?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Ataşehir Lüks Rezidans</h3>
+                            <p class="text-gray-300 mt-2">120 Daire • 2022</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div>
+                    <div class="project-image rounded-lg mb-6">
+                        <img src="https://images.unsplash.com/photo-1488751045120-3074e616c87b?w=600&h=500&fit=crop" alt="Proje">
+                        <div class="project-overlay">
+                            <h3 class="text-3xl font-bold text-white">Maslak Ofis Kompleksi</h3>
+                            <p class="text-gray-300 mt-2">25 Kat + Ticari • 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-gray-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <div class="spacing-xl gold-text mb-6">İLETİŞİM</div>
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                    Bizimle <span class="gold-text">İletişim Kurun</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div class="space-y-12">
+                    <!-- Address -->
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-3xl gold-text"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Adres</h4>
+                            <p class="text-gray-400">
+                                Ataşehir Mahallesi, Acarkent Caddesi No: 45<br>
+                                Ataşehir, İstanbul 34746
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-phone text-3xl gold-text"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">Telefon</h4>
+                            <p class="text-gray-400">
+                                <a href="tel:+902123456789" class="hover:gold-text transition">+90 (212) 345-6789</a><br>
+                                <a href="tel:+905301234567" class="hover:gold-text transition">+90 (530) 123-4567</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="flex items-start space-x-6">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-envelope text-3xl gold-text"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2">E-posta</h4>
+                            <p class="text-gray-400">
+                                <a href="mailto:info@ozdagyapi.com" class="hover:gold-text transition">info@ozdagyapi.com</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp -->
+                    <div class="pt-8">
+                        <a href="https://wa.me/905301234567?text=Merhaba%20Özdağ%20Yapı" target="_blank" class="btn-gold inline-flex items-center space-x-3">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp'tan Yazın</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="rounded-lg overflow-hidden h-96 border border-gray-700">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3012.0876657537156!2d29.067419!3d40.7897778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sAtaşehir!2sİstanbul" width="100%" height="100%" style="border:none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <section class="footer py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-700 pb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="text-2xl font-bold mb-6">
+                        ÖZDAĞ <span class="gold-text">YAPI</span>
+                    </div>
+                    <p class="text-gray-400 font-light">
+                        İstanbul'un güvenli yarınları için kentsel dönüşümde uzman yapı firması.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Sayfalar</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#home" class="hover:gold-text transition">Anasayfa</a></li>
+                        <li><a href="#services" class="hover:gold-text transition">Hizmetler</a></li>
+                        <li><a href="#projects" class="hover:gold-text transition">Projeler</a></li>
+                        <li><a href="#about" class="hover:gold-text transition">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Services -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Hizmetler</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:gold-text transition">Kentsel Dönüşüm</a></li>
+                        <li><a href="#" class="hover:gold-text transition">Kat Karşılığı İnşaat</a></li>
+                        <li><a href="#" class="hover:gold-text transition">Teknik Uygulamalar</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Sosyal Medya</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-2xl text-gray-400 hover:gold-text transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-2xl text-gray-400 hover:gold-text transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-2xl text-gray-400 hover:gold-text transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2026 Özdağ Yapı A.Ş. Tüm hakları saklıdır.</p>
+                <div class="flex space-x-8 mt-4 md:mt-0">
+                    <a href="#" class="hover:gold-text transition">Gizlilik Politikası</a>
+                    <a href="#" class="hover:gold-text transition">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
